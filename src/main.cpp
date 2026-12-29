@@ -5,6 +5,8 @@
 #include "RectangularInterval.h"
 #include "GradientDescent.h"
 #include "Point.h"
+#include "exprtk.hpp";
+
 
 using namespace GradientDescent;
 
@@ -63,7 +65,56 @@ void print_result(const Example &e, int step_print)
 
 int main(int argc, char **argv)
 {
-    constexpr int step_print = 10;
+    std::string expr;
+    double x1, x2, y1, y2;
+    double x0, y0;
+    double step, epsilon;
+    unsigned int max_iter;
+
+    std::cout << "Expression f(x, y): ";
+    if (!std::getline(std::cin, expr) || expr.empty()) {
+        std::cerr << "Error: invalid expression.\n";
+        return 1;
+    }
+
+    std::cout << "Domain (x1 x2 y1 y2): ";
+    if (!(std::cin >> x1 >> x2 >> y1 >> y2)) {
+        std::cerr << "Error: invalid domain values.\n";
+        return 1;
+    }
+
+    std::cout << "Initial point (x0 y0): ";
+    if (!(std::cin >> x0 >> y0)) {
+        std::cerr << "Error: invalid initial coordinates.\n";
+        return 1;
+    }
+
+    std::cout << "Step size: ";
+    if (!(std::cin >> step)) {
+        std::cerr << "Error: invalid step size.\n";
+        return 1;
+    }
+
+    std::cout << "Maximum iterations: ";
+    if (!(std::cin >> max_iter) || max_iter <= 0) {
+        std::cerr << "Error: max iterations must be a positive integer.\n";
+        return 1;
+    }
+    max_iter = static_cast<unsigned int>(max_iter);
+
+    std::cout << "Gradient threshold (epsilon): ";
+    if (!(std::cin >> epsilon) || epsilon <= 0.0) {
+        std::cerr << "Error: epsilon must be positive.\n";
+        return 1;
+    }
+
+    /*if (argc != 7) {
+        std::cerr << "Invalid input, please provide: <expr> <domain> <initial_point> <step> <max_iter> <espilon>";
+        return 1;
+    }*/
+
+
+    /*constexpr int step_print = 10;
     // Dataset definition
     F1 f1;
     F2 f2;
@@ -103,7 +154,7 @@ int main(int argc, char **argv)
         {
             std::cout << "Step has to be positive" << std::endl << std::endl;
         }
-    }
+    }*/
 
     return 0;
 }
