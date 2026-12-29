@@ -1,7 +1,7 @@
-#include "../include/Functions.h"
-#include "../include/Point.h"
+#include "Functions.h"
+#include "Point.h"
 #include <cmath>
-#include "../include/Constants.h"
+#include "Constants.h"
 
 //EACH FUNCTION IS THE SAME
 //it calls the super constructor to set the string reprensation

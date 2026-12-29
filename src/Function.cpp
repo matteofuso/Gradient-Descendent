@@ -1,6 +1,6 @@
-#include "../include/Function.h"
-#include "../include/Point.h"
-#include "../include/Vector2D.h"
+#include "Function.h"
+#include "Point.h"
+#include "Vector2D.h"
 #include <iostream>
 #include <string>
 

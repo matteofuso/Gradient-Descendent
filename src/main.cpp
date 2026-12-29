@@ -1,10 +1,10 @@
 #include <iostream>
 #include <vector>
-#include "../include/Function.h"
-#include "../include/Functions.h"
-#include "../include/RectangularInterval.h"
-#include "../include/GradientDescent.h"
-#include "../include/Point.h"
+#include "Function.h"
+#include "Functions.h"
+#include "RectangularInterval.h"
+#include "GradientDescent.h"
+#include "Point.h"
 
 using namespace GradientDescent;
 

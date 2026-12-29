@@ -1,7 +1,7 @@
-#include "../include/GradientDescent.h"
-#include "../include/Vector2D.h"
-#include "../include/Function.h"
-#include "../include/RectangularInterval.h"
+#include "GradientDescent.h"
+#include "Vector2D.h"
+#include "Function.h"
+#include "RectangularInterval.h"
 
 namespace GradientDescent
 {

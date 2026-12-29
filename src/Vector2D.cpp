@@ -1,4 +1,4 @@
-#include "../include/Vector2D.h"
+#include "Vector2D.h"
 #include <cmath>
 
 Vector2D::Vector2D() : x{0}, y{0} {} //default constructor definition

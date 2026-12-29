@@ -1,5 +1,5 @@
-#include "../include/Point.h"
-#include "../include/Vector2D.h"
+#include "Point.h"
+#include "Vector2D.h"
 
 Point::Point() : x{0}, y{0} {} //default constructor definition
 Point::Point(double x, double y) : x{x}, y{y} {} //normal constructor definition if you want to set the point with its coordinates
