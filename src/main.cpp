@@ -16,7 +16,8 @@ struct Example
     RectangularInterval domain;
     Point starting_point;
     double step;
-    int max_iteration;
+    unsigned int max_iteration;
+    double epsilon;
     double expected_min;
 };
 
@@ -35,7 +36,7 @@ void print_result(const Example &e, int step_print)
 
     for (int i = 0; i < step; i++)
     {
-        Result r = gradient_descent(e.f, e.domain, current_point, e.step, step_print); // calling the function for each chunk
+        Result r = gradient_descent(e.f, e.domain, current_point, e.step, e.max_iteration, e.epsilon); // calling the function for each chunk
         // updating the iteractions counter before printing it
         total_iterations += r.iterations;
         r.iterations = total_iterations;
@@ -52,7 +53,7 @@ void print_result(const Example &e, int step_print)
 
     if (step_remainder > 0)
     { // printing last chunk if necessary
-        Result r = gradient_descent(e.f, e.domain, current_point, e.step, step_remainder);
+        Result r = gradient_descent(e.f, e.domain, current_point, e.step, step_remainder, e.epsilon);
         total_iterations += r.iterations;
         r.iterations = total_iterations;
         std::cout << r << " - " << r.final_value - e.expected_min << std::endl
@@ -64,6 +65,9 @@ void print_result(const Example &e, int step_print)
 
 int main(int argc, char **argv)
 {
+    //variable that decides however often many steps results are printed
+    const int step_print = 10;
+    //input
     std::string expr;
     double x1, x2, y1, y2;
     double x0, y0;
@@ -113,15 +117,26 @@ int main(int argc, char **argv)
 
     Example ex {
         f,
-        RectangularInterval{-5.0, 5.0, -5.0, 5.0}, // dominio [x1, x2] x [y1, y2]
-        Point{-2.0, 3.0},                          // starting_point (x0, y0)
-        0.1,                                       // step
-        200,                                       // max_iteration
-        3.0                                        // expected_min: f(1, -2) = 3
+        RectangularInterval{x1, x2, y1, y2},
+        Point{x0, y0},             
+        step,                            
+        max_iter,                                 
+        epsilon,
+        0.0                        
     };
 
-    print_result(ex, step);
-
+    try
+    {
+        print_result(ex, step_print);
+    }
+    catch (const OutOfDomainException &e)
+    {
+        std::cout << "Starting Point out of domain" << std::endl << std::endl;
+    }
+    catch (const InvalidStepException &e)
+    {
+        std::cout << "Step has to be positive" << std::endl << std::endl;
+    }
     /*if (argc != 7) {
         std::cerr << "Invalid input, please provide: <expr> <domain> <initial_point> <step> <max_iter> <espilon>";
         return 1;

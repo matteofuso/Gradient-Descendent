@@ -5,7 +5,7 @@
 
 namespace GradientDescent
 {
-    Result gradient_descent(const Function &f, const RectangularInterval &domain, const Point &p, double step, unsigned int max_iteractions, double epsilon)
+    Result gradient_descent(const Function &f, const RectangularInterval &domain, const Point &p, double step, unsigned int max_iteractions, double epsilon = 1e-06)
     {
         // Boundary Check
         if (!domain.contains(p))

@@ -36,7 +36,7 @@ namespace GradientDescent
     };
 
     // Gradient Descent Algorithm
-    Result gradient_descent(const Function &f, const RectangularInterval &domain, const Point &p, double step, unsigned int max_iteractions, double epsilon = 1E-6);
+    Result gradient_descent(const Function &f, const RectangularInterval &domain, const Point &p, double step, unsigned int max_iteractions, double epsilon);
 
     // Operator used to concatenate the status expression in output streams
     std::ostream &operator<<(std::ostream &out, const Status &status);
