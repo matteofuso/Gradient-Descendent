@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.16)
-project(gradient_descent)
+project(Gradient-Descendent)
 set(CMAKE_CXX_STANDARD 11)
 
 find_package(OpenGL REQUIRED)
@@ -15,7 +15,7 @@ add_library(${PROJECT_NAME} SHARED
     src/RectangularInterval.cpp
     src/Vector2D.cpp
 )
-target_link_libraries(gradient_descent PRIVATE glfw OpenGL::GL)
+target_link_libraries(Gradient-Descendent PRIVATE glfw OpenGL::GL)
 install(TARGETS ${PROJECT_NAME}
     LIBRARY DESTINATION lib
     INCLUDES DESTINATION include
