@@ -21,6 +21,30 @@ Function::Function(const std::string& expression) : expr_string{expression}, x(0
     }
 }
 
+double Function::evaluate(const Point &p) const{
+    x = p.getX();
+    y = p.getY();
+    double result = expr.value();
+    if (!std::isfinite(result)) {
+        throw OutOfBoundsPointError("Function value is undefined on this point");
+    }
+    return result;
+}
+
+double Function::evaluate_dx(const Point& p) const
+{
+    double f_plus  = evaluate(Point{p.getX() + h, p.getY()});
+    double f_minus = evaluate(Point{p.getX() - h, p.getY()});
+    return (f_plus - f_minus) / (2.0 * h);
+}
+
+double Function::evaluate_dy(const Point& p) const
+{
+    double f_plus  = evaluate(Point{p.getX(), p.getY() + h});
+    double f_minus = evaluate(Point{p.getX(), p.getY() - h});
+    return (f_plus - f_minus) / (2.0 * h);
+}
+
 //evaluate_gradient(const Point&) is defined here so that all other classes can inherit the same behavior, as is the definition of the gradient
 Vector2D Function::evaluate_gradient(const Point &p) const
 {

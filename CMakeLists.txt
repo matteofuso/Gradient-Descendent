@@ -9,7 +9,6 @@ include_directories(include)
 include_directories(extern/include)
 add_library(${PROJECT_NAME} SHARED
     src/Function.cpp
-    src/Functions.cpp
     src/GradientDescent.cpp
     src/Point.cpp
     src/RectangularInterval.cpp

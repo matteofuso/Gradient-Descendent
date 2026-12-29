@@ -1,11 +1,10 @@
 #include <iostream>
 #include <vector>
 #include "Function.h"
-#include "Functions.h"
 #include "RectangularInterval.h"
 #include "GradientDescent.h"
 #include "Point.h"
-#include "exprtk.hpp";
+#include "exprtk.hpp"
 
 
 using namespace GradientDescent;
@@ -107,6 +106,21 @@ int main(int argc, char **argv)
         std::cerr << "Error: epsilon must be positive.\n";
         return 1;
     }
+
+
+    //TEST
+    Function f {expr};
+
+    Example ex {
+        f,
+        RectangularInterval{-5.0, 5.0, -5.0, 5.0}, // dominio [x1, x2] x [y1, y2]
+        Point{-2.0, 3.0},                          // starting_point (x0, y0)
+        0.1,                                       // step
+        200,                                       // max_iteration
+        3.0                                        // expected_min: f(1, -2) = 3
+    };
+
+    print_result(ex, step);
 
     /*if (argc != 7) {
         std::cerr << "Invalid input, please provide: <expr> <domain> <initial_point> <step> <max_iter> <espilon>";
